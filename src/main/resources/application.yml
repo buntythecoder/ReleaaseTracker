@@ -1,0 +1,57 @@
+# ReleaseBot Spring Boot Configuration
+server:
+  port: 8080
+  servlet:
+    context-path: /releasebot
+
+spring:
+  application:
+    name: releasebot
+  jackson:
+    default-property-inclusion: non_null
+    date-format: yyyy-MM-dd'T'HH:mm:ss.SSSZ
+
+# Logging configuration
+logging:
+  level:
+    com.innovation.releasebot: INFO
+    org.springframework.web: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/releasebot.log
+
+# GitHub Copilot Configuration
+ai:
+  provider: GITHUB_COPILOT
+  endpoint: ${GITHUB_COPILOT_ENDPOINT:https://api.github.com}
+  api-key: ${GITHUB_TOKEN:your-github-token-here}
+  model: ${COPILOT_MODEL:gpt-4}
+  max-tokens: 3000
+  temperature: 0.3
+  enabled: true
+
+# Bitbucket Configuration
+bitbucket:
+  base-url: ${BITBUCKET_BASE_URL:https://bitbucket.yourcompany.com}
+  username: ${BITBUCKET_USERNAME:your-username}
+  password: ${BITBUCKET_PASSWORD:your-app-password}
+
+# Confluence Configuration
+confluence:
+  base-url: ${CONFLUENCE_BASE_URL:https://yourcompany.atlassian.net/wiki}
+  username: ${CONFLUENCE_USERNAME:your-email@company.com}
+  api-token: ${CONFLUENCE_API_TOKEN:your-api-token}
+  space-key: ${CONFLUENCE_SPACE_KEY:RELEASEBOT}
+  parent-page-id: ${CONFLUENCE_PARENT_PAGE_ID:}
+
+# Management endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
